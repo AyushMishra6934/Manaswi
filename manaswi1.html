@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>From Ayush to His Manaswi ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins",
+        sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe4f1, #ffd1dc, #c7d8ff);
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 26px 22px 30px;
+      border-radius: 26px;
+      max-width: 460px;
+      width: 92%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ff9aba;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.7rem;
+      margin-bottom: 4px;
+    }
+
+    .title span {
+      color: #e63978;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .heart-main {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #e63978;
+      box-shadow: 0 0 0 3px rgba(230, 57, 120, 0.2);
+      transform: translateY(-1px);
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #e63978, #ff758c);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 10px 20px rgba(230, 57, 120, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(230, 57, 120, 0.5);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 6px 14px rgba(230, 57, 120, 0.4);
+      opacity: 0.95;
+    }
+
+    .message-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: #fff7fb;
+      border: 1px solid #ffd3e3;
+      display: none;
+      text-align: left;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .message-card::before {
+      content: "✉️";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .message-name {
+      font-weight: 700;
+      color: #e63978;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #777;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.76rem;
+      color: #777;
+    }
+
+    .footer span {
+      color: #e63978;
+      font-weight: 600;
+    }
+
+    .secret-btn {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      background: transparent;
+      border-radius: 999px;
+      border: 1px dashed #e63978;
+      color: #e63978;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: none;
+    }
+
+    .secret-btn:hover {
+      background: rgba(230, 57, 120, 0.06);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .secret-letter {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f7f0ff;
+      border: 1px solid #d9c4ff;
+      font-size: 0.9rem;
+      text-align: left;
+      display: none;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.4;
+      animation: floatUp 9s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(10px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 22px 16px 24px;
+      }
+      .title {
+        font-size: 1.45rem;
+      }
+      .input-group {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating hearts background -->
+  <div class="heart-float" style="left: 5%; bottom: -10%;">💗</div>
+  <div class="heart-float" style="left: 20%; bottom: -20%; animation-delay: 1s;">💖</div>
+  <div class="heart-float" style="left: 70%; bottom: -15%; animation-delay: 2s;">💘</div>
+  <div class="heart-float" style="left: 85%; bottom: -25%; animation-delay: 3.5s;">💕</div>
+
+  <div class="container">
+    <!-- put manaswi.jpg in same folder -->
+    <img src="manaswi.jpg" alt="Manaswi" class="profile-pic" />
+    <div class="heart-main">❤️</div>
+    <h1 class="title">From <span>Ayush</span> to his <span>Manaswi</span> ✨</h1>
+    <p class="subtitle">
+      Type your name below and let me remind you how insanely special you are to me.
+    </p>
+
+    <div class="input-group">
+      <input
+        id="nameInput"
+        type="text"
+        placeholder="Write your beautiful name here…"
+        autocomplete="off"
+      />
+      <button onclick="showMessage()">Tap me 💌</button>
+    </div>
+
+    <div id="messageCard" class="message-card">
+      <p id="messageText"></p>
+    </div>
+
+    <button id="secretBtn" class="secret-btn" onclick="toggleLetter()">
+      🔐 Tap to unlock a secret message from Ayush
+    </button>
+
+    <div id="secretLetter" class="secret-letter">
+      Dear <span class="message-name">Manaswi</span>,<br /><br />
+      Just in case I don’t say it enough: you are my comfort person, my safe
+      place, and my favourite notification on my phone. I love your smile, your
+      cute specs, your drama, your anger, your overthinking – everything.  
+      Thank you for choosing me, again and again. I promise to keep choosing you,
+      in every universe, in every lifetime. 💫<br /><br />
+      — Yours, forever,<br />
+      <b>Ayush</b> 🫶
+    </div>
+
+    <p class="hint">
+      (Tiny hint: this page only works properly for someone named
+      <b>Manaswi</b> 😉)
+    </p>
+
+    <p class="footer">
+      Made with <span>way too much love</span> by Ayush, who is hopelessly in love
+      with you.
+    </p>
+  </div>
+
+  <script>
+    const messagesForManaswi = [
+      "Breaking news: <span class='message-name'>Manaswi Keshri</span> is officially the cutest human on the planet. Scientists are confused, but Ayush’s heart isn’t. 😌",
+      "Hey <span class='message-name'>Manaswi</span>, just a reminder from Ayush: your smile is his favourite filter, and your face is his favourite wallpaper. 💻❤️",
+      "<span class='message-name'>Manaswi</span>, if Ayush got a rupee every time he thought about you, he’d already be richer than Ambani.",
+      "Dear <span class='message-name'>Manaswi</span>, your glasses don’t just help you see — they also make you 100x more adorable to Ayush. 🤓💖",
+      "Low battery? Tired? Overthinking? Whatever it is, <span class='message-name'>Manaswi</span>, Ayush is always one ‘call’ away. 📞💕",
+      "<span class='message-name'>Manaswi</span>, Ayush doesn’t need a perfect day. He just needs one video call with your cute face. 🥺",
+      "Plot twist: every time you think ‘do I look cute?’, the answer is YES — especially to Ayush, his <span class='message-name'>Manaswi</span>. ✨",
+      "If cuddles could be sent online, Ayush would spam your inbox, <span class='message-name'>Manaswi</span>. For now, accept this virtual hug. 🤗",
+      "Warning: spending time with <span class='message-name'>Manaswi</span> may cause Ayush extreme happiness, random smiling, and permanent attachment.",
+      "<span class='message-name'>Manaswi</span>, you’re Ayush’s favourite notification, favourite daydream, and favourite ‘what if we stay like this forever’. ❤️",
+      "Sometimes Ayush wonders what he did right to deserve you, <span class='message-name'>Manaswi</span>. Then he stops thinking and just feels lucky. 🍀",
+      "Official statement: Ayush’s crush level on <span class='message-name'>Manaswi</span> = infinity. Flirting level = still loading… 😏"
+    ];
+
+    let shownCount = 0;
+
+    function showMessage() {
+      const input = document.getElementById("nameInput");
+      const messageCard = document.getElementById("messageCard");
+      const messageText = document.getElementById("messageText");
+      const secretBtn = document.getElementById("secretBtn");
+
+      let name = input.value.trim().toLowerCase();
+
+      if (!name) {
+        messageText.innerHTML =
+          "First type your name, pretty human 😤 (Ayush already knows it’s Manaswi, but still…)";
+        messageCard.style.display = "block";
+        return;
+      }
+
+      if (!name.includes("manaswi")) {
+        messageText.innerHTML =
+          "Oops 😏 This special page is made only for one girl: <b>Manaswi Keshri</b> — from Ayush.";
+        messageCard.style.display = "block";
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * messagesForManaswi.length);
+      const selectedMessage = messagesForManaswi[randomIndex];
+
+      messageText.innerHTML = selectedMessage;
+      messageCard.style.display = "block";
+
+      shownCount++;
+      if (shownCount >= 3) {
+        secretBtn.style.display = "inline-block";
+      }
+    }
+
+    function toggleLetter() {
+      const letter = document.getElementById("secretLetter");
+      letter.style.display = (letter.style.display === "block") ? "none" : "block";
+    }
+
+    document.getElementById("nameInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        showMessage();
+      }
+    });
+  </script>
+</body>
+</html>
